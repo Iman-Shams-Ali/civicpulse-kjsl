@@ -5,7 +5,8 @@ answer in full, and the decision we take from it.
 
 - Client contact: Rekha Chouhan, Head of Customer Services. Many answers defer to
   Sunita Joshi (Regulatory and Quality Officer); those points stay open until she replies.
-- Status: 8 Dec 2026 (answers to questions 1 to 11 received by 7 Dec 2026).
+- Status: 8 Dec 2026 (answers to questions 1 to 11 received by 7 Dec 2026, to follow-ups
+  12 to 18 on 8 Dec 2026).
 - Question and answer texts are verbatim; greetings and signatures are left out.
 - Update this file by PR whenever an answer arrives: add the answer verbatim, then the decision.
 - Code that depends on an open point must expose the behaviour as a named, documented
@@ -26,6 +27,13 @@ answer in full, and the decision we take from it.
 | 9 | Reference lists | Open | Zone list must have validity dates: Zone 7 split into 7A/7B on 1 Apr 2026. |
 | 10 | Timestamps (BRD open point 6) | Partly agreed | All IST except September 2026 (UTC: add 5h30). Other ISO rows open. |
 | 11 | Tanker requests (BRD open point 5) | Partly agreed | Not complaints; out of the return; separate count by zone. Set-aside rows to regulator open. |
+| 12 | Export date of each file | Open | Use the date from the file's header or metadata if recorded. It is not recorded there. |
+| 13 | Proxy edge cases | Open | No proxy time is final; record every edge case met in the report. |
+| 14 | 90% rule rounding | Open | Record small incidents separately so the rounding is easy to change. |
+| 15 | Zone 7 comparison | Partly agreed | Compare pre-April Zone 7 with 7A+7B combined, and say so in the report. 12 vs 13 zones open. |
+| 16 | Duplicate handling proposal | Open | Show the client how a pending decision on differing rows would affect a filed return. |
+| 17 | CONTAMINATED WATER clock | Open | BRD is the reference; record the conflict with the targets file. |
+| 18 | Targets changed in the year (BRD open point 3) | Agreed | Leak repair: 48 h before 1 Apr 2026, 24 h from then. Time allowed by registration date. |
 
 ## 2. Questions and answers in full
 
@@ -66,7 +74,7 @@ CLOSE_DT minus three days. Please state in your report that these months use thi
 - The findings report states that these months use the proxy.
 - We check the proxy against Apr to Oct 2026, where both RESOLVED_DT and CLOSE_DT exist.
 
-**Open.** Edge cases of the proxy: see follow-up 13.
+**Open.** Edge cases of the proxy: see Q13.
 
 ### Q3. Regulator's return
 
@@ -128,7 +136,7 @@ I will reply on that.
   ("when its last complaint is resolved").
 
 **Open.** The incident's time allowed (the type's time from its first complaint?). Rounding for
-small incidents: see follow-up 14.
+small incidents: see Q14.
 
 ### Q6. The client's question
 
@@ -185,7 +193,7 @@ require, rather than dropping either row.
 - Until answered: keep both rows visible; set the conflicting one aside with a reason code.
   Never drop either row.
 
-**Open.** The rule for settling a duplicate COMP_NO. A concrete proposal: see follow-up 16.
+**Open.** The rule for settling a duplicate COMP_NO. A concrete proposal: see Q16.
 
 ### Q9. Reference lists
 
@@ -203,7 +211,7 @@ so the list you use must show both before and after that date.
 **Decision.**
 - Zone 7 was split into 7A and 7B on 1 Apr 2026. The zone list has validity dates and shows the
   zones both before and after that date.
-- The 12-month trend needs a "Zone 7 (7A+7B)" rollup to compare like with like (see follow-up 15).
+- The 12-month trend needs a "Zone 7 (7A+7B)" rollup to compare like with like (see Q15).
 
 **Open.** Official zone and type lists; which types are billing, sewer overflow, no water; who
 approves the spelling-to-type mapping.
@@ -245,27 +253,144 @@ Joshi against Annexure A.3 and reply on that point.
 
 **Open.** Whether set-aside rows may go to the regulator without names and phone numbers.
 
-## 3. Follow-up questions, not sent yet
+### Q12. Export date of each file
 
-The question limit for now is reached. Send these when the channel allows, most important first.
+**Question.**
+What is the export date of each monthly file?
 
-| # | Question | Why we need it | Blocks |
-|---|---|---|---|
-| 12 | What is the export date of each monthly file? | Needed to decide what counts as still open at export, and for the "pending" figure. | Return, backlog |
-| 13 | CLOSE_DT minus 3 days: what about reopened complaints, or when the proxy falls before REG_DT? Is "3 days" exactly 72 hours? | Edge cases of the agreed proxy (Q2). | Time to resolve, Nov 2025 to Mar 2026 |
-| 14 | The 90% incident rule for small incidents: round up (an incident of 2 complaints needs both resolved)? | 90% of a small count is not a whole number (Q5). | Incident measures |
-| 15 | Zone 7 split: compare pre-April Zone 7 with 7A+7B combined? Does the regulator see 12 or 13 zones from April? | Trend and zone-wise return depend on it (Q9). | Zone ranking, trend |
-| 16 | Duplicates: identical rows, load one and set the other aside; differing rows, set both aside until decided (so past months do not change later)? | Proposes a rule for Q8 that keeps returns stable. | Loading, return |
-| 17 | The targets file puts CONTAMINATED WATER on the 24-hour clock, but BRD R19 names only sewer overflow and no water as 24-hour. Which is correct? | Source conflict found on 8 Dec. Until answered, the clock per type is read from the targets file and the conflict is flagged. | Time allowed, late repairs |
-| 18 | Did the time allowed for any type change during Nov 2025 to Oct 2026? If yes, from which date? | BRD open point 3; never asked. The targets file has no validity dates. | Time allowed, trend |
+**Answer.**
+I will check with Sunita Joshi for the exact export date of each monthly file and reply on that.
+Please use the export date from each file's own header or metadata if it is recorded there, and
+tell me in your question if you cannot find it.
 
-## 4. BRD open points: where they stand
+**Decision.**
+- Use the export date from the file's header or metadata if it is recorded there.
+- Checked on 8 Dec 2026: it is not. Each CSV has only a column header row, and all 13 entries in
+  the zip carry the same timestamp (26 Nov 2026 06:23), which is when the archive was made, not
+  when each month was exported. Not reported back to the client yet.
+
+**Open.** The export date of each file.
+
+### Q13. Proxy edge cases
+
+**Question.**
+CLOSE_DT minus 3 days: what about reopened complaints, or when the proxy falls before REG_DT? Is
+"3 days" exactly 72 hours?
+
+**Answer.**
+I will check with Sunita Joshi on the reopened complaints and on the case where the proxy falls
+before the registration date, and I will reply on both. On the three days, the system's timer is
+three days, so I will confirm with her whether that means exactly 72 hours or calendar days. Until I
+reply, please do not treat any proxy time as final, and record each case you meet in the report.
+
+**Decision.**
+- No proxy time is final. "3 days" (72 hours or calendar days) is a parameter.
+- Every edge case met (reopened complaint; proxy before REG_DT) is flagged on the row and counted
+  in the report.
+
+**Open.** Reopened complaints; proxy before REG_DT; 72 hours vs calendar days.
+
+### Q14. Rounding of the 90% incident rule
+
+**Question.**
+The 90% incident rule for small incidents: round up (an incident of 2 complaints needs both
+resolved)?
+
+**Answer.**
+I will check with Sunita Joshi how she wants a fraction handled, since 90 per cent of two complaints
+is 1.8. The rule exists so that one forgotten complaint does not hold an incident open for weeks,
+and I will reply on the rounding. Until then, please record the small incidents separately so the
+choice is easy to change.
+
+**Decision.**
+- Rounding is a parameter.
+- Incidents where 90% of the complaint count is not a whole number (for example 2 complaints:
+  1.8) are flagged, so results can be shown under either rounding and the choice changed later.
+
+**Open.** How the fraction is handled.
+
+### Q15. Zone 7 comparison
+
+**Question.**
+Zone 7 split: compare pre-April Zone 7 with 7A+7B combined? Does the regulator see 12 or 13 zones
+from April?
+
+**Answer.**
+Zone 7 was split into 7A and 7B on 1 April 2026, so the data before April will show Zone 7 alone.
+For comparison, pre-April Zone 7 should be set against 7A and 7B combined, and the report should
+say so. On whether the regulator sees 12 or 13 zones from April, I will check with Sunita Joshi and
+reply on that point.
+
+**Decision.**
+- Before 1 Apr 2026 the data shows Zone 7 only.
+- For comparisons over time, pre-April Zone 7 is set against 7A and 7B combined
+  ("Zone 7 (7A+7B)" rollup), and the report says so.
+
+**Open.** Whether the regulator sees 12 or 13 zones from April.
+
+### Q16. Duplicate handling proposal
+
+**Question.**
+Duplicates: identical rows, load one and set the other aside; differing rows, set both aside until
+decided (so past months do not change later)?
+
+**Answer.**
+I will check with Sunita Joshi on this, since she owns the duplicate rules. Any approach must leave
+each month's return unchanged when later months are loaded, so please show me how a pending decision
+on differing rows would affect a return already filed. I will reply on the identical-row case and
+the differing-row case separately.
+
+**Decision.**
+- Interim handling from Q8 stands: both rows visible, the conflicting one set aside with a reason code.
+- Action for us: show the client, with numbers, how a pending decision on differing rows would
+  affect a return already filed.
+
+**Open.** Identical-row case and differing-row case (answered separately).
+
+### Q17. CONTAMINATED WATER clock
+
+**Question.**
+The targets file puts CONTAMINATED WATER on the 24-hour clock, but BRD R19 names only sewer overflow
+and no water as 24-hour. Which is correct?
+
+**Answer.**
+I will check with Sunita Joshi, since the clock for each complaint type is her decision, and I will
+reply on CONTAMINATED WATER. Until then, please treat the Business Requirements Document as the
+reference and record the conflict with the targets file in your report. Do not change the clock for
+that type until I confirm.
+
+**Decision.**
+- The BRD is the reference until confirmed; the conflict with the targets file is recorded in the report.
+- The clock for CONTAMINATED WATER is a parameter, not hard-coded.
+
+**Open.** The clock for CONTAMINATED WATER. The answer can be read two ways ("BRD is the
+reference" suggests the working-hours clock; "do not change the clock" suggests keeping 24X7 from
+the targets file).
+
+### Q18. Time allowed changed during the year (BRD open point 3)
+
+**Question.**
+Did the time allowed for any type change during Nov 2025 to Oct 2026? If yes, from which date?
+
+**Answer.**
+Yes. Leak repair went from 48 hours to 24 hours on 1 April 2026, when the regulator's rules took
+effect. The targets file shows only the new figure, so for complaints before that date you must use
+48 hours. Please apply each time allowed by the date the complaint was registered.
+
+**Decision.**
+- Time allowed has validity dates. Leak repair: 48 hours for complaints registered before
+  1 Apr 2026, 24 hours from 1 Apr 2026 (the targets file shows only the new figure).
+- Time allowed is looked up by the complaint's registration date.
+
+**Open.** Which raw types count as leak repair is still Q6.
+
+## 3. BRD open points: where they stand
 
 | BRD open point | Covered by | Status |
 |---|---|---|
-| 1 Clock stop (RESOLVED or CLOSED) | Q2, follow-up 13 | Agreed, edge cases open |
-| 2 Incident resolved | Q5, follow-up 14 | Agreed, rounding open |
-| 3 Time allowed changed during the year | follow-up 18 | Not asked yet |
+| 1 Clock stop (RESOLVED or CLOSED) | Q2, Q13 | Agreed; edge cases open |
+| 2 Incident resolved | Q5, Q14 | Agreed; rounding open |
+| 3 Time allowed changed during the year | Q18 | Agreed: leak repair 48 h before 1 Apr 2026, 24 h after |
 | 4 Non-consumers placed in a zone | Q4, Q9 | Open |
 | 5 Tanker requests | Q11 | Agreed |
 | 6 September 2026 file | Q10 | Agreed |
