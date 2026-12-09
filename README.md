@@ -1,6 +1,9 @@
-Team member	      Responsibilities	     Status
-Sanchita Karale	  Checks + Report	       Confirmed
-Iman Shams Ali	  Loader	               Confirmed
-Vladimir Zhbanov	Dashboard + Measures	 Confirmed
-Yashwanth R	      Warehouse	             Confirmed
+## Team Role Distribution
 
+|Sr.no | Team member	   |   Responsibilities	  |    Status  |
+|------|-----------------|----------------------|------------|
+|   1  |Sanchita Karale  |  Checks + Report	    | Confirmed  |
+|   2  |Iman Shams Ali	 |  Loader	            | Confirmed  | 
+|   3  |Vladimir Zhbanov | Dashboard + Measures | Confirmed  |
+|   4  |Yashwanth R	     | Warehouse	          | Confirmed  |
+|------|-----------------|----------------------|------------|
