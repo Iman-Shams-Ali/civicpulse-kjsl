@@ -1,2 +1,6 @@
-# civicpulse-kjsl
-CivicPulse Phase 1 – Data Foundation and Service Analytics for Kshipra Jal Seva Limited (KJSL).
+Team member	      Responsibilities	     Status
+Sanchita Karale	  Checks + Report	       Confirmed
+Iman Shams Ali	  Loader	               Confirmed
+Vladimir Zhbanov	Dashboard + Measures	 Confirmed
+Yashwanth R	      Warehouse	             Confirmed
+
