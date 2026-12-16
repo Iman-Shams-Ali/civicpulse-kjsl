@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Original KJSL source data
+/data/raw/
+
+# Project data - never upload
+data/
+
+# DuckDB database files
+*.duckdb
+*.duckdb.wal
+
+# Python environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
