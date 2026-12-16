@@ -2,7 +2,7 @@ name: CivicPulse CI
 
 on:
   push:
-    branches: ["main", "feature/**"]
+    branches: ["main", "feature/**", "feature_*"]
   pull_request:
     branches: ["main"]
 
@@ -26,4 +26,8 @@ jobs:
 
       - name: Check Python syntax
         run: |
-          python -m compileall -q pipeline
+          python -m compileall -q pipeline tests
+
+      - name: Run validation tests
+        run: |
+          python -m unittest discover -s tests -v
