@@ -20,6 +20,21 @@ RAW_DIR = ROOT / "data" / "raw"
 DB_FILE = ROOT / "data" / "processed" / "civicpulse.duckdb"
 MONTHLY_GLOB = "KJSL_complaints_????_??.csv"
 
+# OPEN CLIENT POINT (Q8, Q16): how to settle a COMP_NO that appears twice.
+# The client has not decided yet, so the rule is a named parameter.
+#   "keep_first"     interim rule from Q8: of the rows sharing a COMP_NO, the one
+#                    from the earliest file/row is loaded; every other row is set
+#                    aside (DUPLICATE_IDENTICAL if its values equal the first row,
+#                    DUPLICATE_CONFLICT if they differ). No row is dropped.
+#   "set_both_aside" proposal in Q16 (not agreed): identical rows, load one; if the
+#                    rows differ, set ALL of them aside until the client decides.
+# "First" is decided by (source_file, source_row_number), never by load order, so
+# loading in a different order, or loading later months, cannot change an earlier
+# month's result.
+DUPLICATE_RULES = ("keep_first", "set_both_aside")
+DUPLICATE_RULE = "keep_first"
+DUPLICATE_CODES = ("DUPLICATE_IDENTICAL", "DUPLICATE_CONFLICT")
+
 EXCLUDED_COLUMNS = {"CONSUMER", "MOBILE"}
 
 
@@ -102,7 +117,24 @@ COMPLAINT_COLUMNS = [
 ]
 
 
+COMPLAINT_DDL = """
+            source_file VARCHAR,
+            source_row_number INTEGER,
+            COMP_NO VARCHAR,
+            REG_DT VARCHAR,
+            CLOSE_DT VARCHAR,
+            COMP_TYPE VARCHAR,
+            ZONE VARCHAR,
+            STATUS VARCHAR,
+            SOURCE VARCHAR,
+            LOCALITY VARCHAR,
+            RESOLVED_DT VARCHAR
+"""
+
+
 def create_tables(con):
+    # Rows that passed the row checks, duplicates still included.
+    con.execute(f"CREATE TABLE IF NOT EXISTS staged_complaints ({COMPLAINT_DDL})")
     con.execute("""
         CREATE TABLE IF NOT EXISTS loaded_complaints (
             source_file VARCHAR,
@@ -193,7 +225,76 @@ def read_file(path):
     return loaded_rows, rejected_rows
 
 
-def load_file(con, path):
+def settle_duplicates(con, duplicate_rule):
+    """Rebuild loaded_complaints from staged_complaints and set duplicates aside.
+
+    Derived from the staged rows only, so the result does not depend on the
+    order the files were loaded in. Run inside the caller's transaction.
+    """
+    if duplicate_rule not in DUPLICATE_RULES:
+        raise ValueError(f"Unknown duplicate rule: {duplicate_rule}")
+
+    con.execute("DELETE FROM loaded_complaints")
+    con.execute(
+        "DELETE FROM rejects WHERE reason_code IN (?, ?)", list(DUPLICATE_CODES)
+    )
+
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE ranked AS
+        WITH s AS (
+            SELECT *, concat_ws(chr(31), REG_DT, CLOSE_DT, COMP_TYPE, ZONE,
+                                STATUS, SOURCE, LOCALITY, RESOLVED_DT) AS sig
+            FROM staged_complaints
+        )
+        SELECT *,
+            row_number() OVER w AS rn,
+            first_value(sig) OVER w AS first_sig,
+            count(DISTINCT sig) OVER (PARTITION BY COMP_NO) AS n_variants
+        FROM s
+        WINDOW w AS (PARTITION BY COMP_NO ORDER BY source_file, source_row_number)
+    """)
+
+    if duplicate_rule == "keep_first":
+        keep = "rn = 1"
+    else:  # set_both_aside
+        keep = "rn = 1 AND n_variants = 1"
+
+    cols = ", ".join(c for c in COMPLAINT_COLUMNS)
+    con.execute(f"INSERT INTO loaded_complaints SELECT {cols} FROM ranked WHERE {keep}")
+
+    con.execute(f"""
+        INSERT INTO rejects
+        SELECT source_file, source_row_number, ?,
+            CASE WHEN sig = first_sig AND n_variants = 1
+                 THEN 'DUPLICATE_IDENTICAL' ELSE 'DUPLICATE_CONFLICT' END,
+            CASE WHEN sig = first_sig AND n_variants = 1
+                 THEN 'Same COMP_NO and identical values as the row kept'
+                 ELSE 'Same COMP_NO but different values (rule: ' || ? || ')' END,
+            ZONE, COMP_TYPE,
+            to_json({{'COMP_NO': COMP_NO, 'REG_DT': REG_DT, 'CLOSE_DT': CLOSE_DT,
+                     'COMP_TYPE': COMP_TYPE, 'ZONE': ZONE, 'STATUS': STATUS,
+                     'SOURCE': SOURCE, 'LOCALITY': LOCALITY,
+                     'RESOLVED_DT': RESOLVED_DT}})
+        FROM ranked WHERE NOT ({keep})
+    """, ["duplicates:" + duplicate_rule, duplicate_rule])
+
+    # The run log now reports the settled counts for every file loaded so far.
+    con.execute("""
+        UPDATE load_run_log SET
+            rows_loaded = (SELECT count(*) FROM loaded_complaints l
+                           WHERE l.source_file = load_run_log.file_name),
+            rows_set_aside = (SELECT count(*) FROM rejects r
+                              WHERE r.source_file = load_run_log.file_name)
+    """)
+    bad = con.execute(
+        "SELECT file_name FROM load_run_log "
+        "WHERE rows_read <> rows_loaded + rows_set_aside"
+    ).fetchall()
+    if bad:
+        raise RuntimeError(f"Row reconciliation failed for {bad}")
+
+
+def load_file(con, path, duplicate_rule=DUPLICATE_RULE):
     """Load one monthly file. Loading the same file again replaces it.
 
     Delete, insert and run-log entry happen in one transaction, so a failed
@@ -208,38 +309,45 @@ def load_file(con, path):
 
     con.execute("BEGIN TRANSACTION")
     try:
-        for table in ("loaded_complaints", "rejects"):
+        for table in ("staged_complaints", "rejects"):
             con.execute(f"DELETE FROM {table} WHERE source_file = ?", [path.name])
         # One run-log entry per file: a reload replaces the old entry.
         con.execute("DELETE FROM load_run_log WHERE file_name = ?", [path.name])
 
-        con.executemany(
-            "INSERT INTO loaded_complaints VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            loaded_rows,
-        )
-        con.executemany(
-            "INSERT INTO rejects VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            rejected_rows,
-        )
+        # executemany refuses an empty list (a file with no rejects, say)
+        if loaded_rows:
+            con.executemany(
+                "INSERT INTO staged_complaints VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                loaded_rows,
+            )
+        if rejected_rows:
+            con.executemany(
+                "INSERT INTO rejects VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                rejected_rows,
+            )
         con.execute("""
             INSERT INTO load_run_log
             SELECT COALESCE(MAX(run_id), 0) + 1, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP
             FROM load_run_log
         """, [path.name, rows_read, rows_loaded, rows_rejected,
               time.time() - start])
+        settle_duplicates(con, duplicate_rule)
         con.execute("COMMIT")
     except Exception:
         con.execute("ROLLBACK")
         raise
 
-    return rows_read, rows_loaded, rows_rejected
+    return con.execute(
+        "SELECT rows_read, rows_loaded, rows_set_aside "
+        "FROM load_run_log WHERE file_name = ?", [path.name]
+    ).fetchone()
 
 
 def find_monthly_files(raw_dir, reverse=False):
     return sorted(raw_dir.glob(MONTHLY_GLOB), reverse=reverse)
 
 
-def load_all(db_file, raw_dir, reverse=False):
+def load_all(db_file, raw_dir, reverse=False, duplicate_rule=DUPLICATE_RULE):
     files = find_monthly_files(raw_dir, reverse)
     if not files:
         raise FileNotFoundError(f"No monthly files in {raw_dir}")
@@ -249,7 +357,7 @@ def load_all(db_file, raw_dir, reverse=False):
     try:
         create_tables(con)
         for path in files:
-            read, loaded, rejected = load_file(con, path)
+            read, loaded, rejected = load_file(con, path, duplicate_rule)
             print(f"{path.name}: read {read} = loaded {loaded} + rejected {rejected}")
     finally:
         con.close()
@@ -261,8 +369,11 @@ def main():
     parser.add_argument("--db", type=Path, default=DB_FILE)
     parser.add_argument("--reverse", action="store_true",
                         help="load files from the latest month to the earliest")
+    parser.add_argument("--duplicate-rule", choices=DUPLICATE_RULES,
+                        default=DUPLICATE_RULE,
+                        help="open client point Q8/Q16, see DUPLICATE_RULES")
     args = parser.parse_args()
-    load_all(args.db, args.raw_dir, args.reverse)
+    load_all(args.db, args.raw_dir, args.reverse, args.duplicate_rule)
 
 
 if __name__ == "__main__":

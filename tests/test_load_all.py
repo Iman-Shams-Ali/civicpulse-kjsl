@@ -92,3 +92,92 @@ def test_blank_zone_becomes_unallocated(raw_dir, tmp_path):
     con = duckdb.connect(str(db))
     zone = con.execute("SELECT ZONE FROM loaded_complaints WHERE COMP_NO = 'A3'").fetchone()[0]
     assert zone == "Unallocated"
+
+
+# ---- duplicates: open client point Q8 / Q16, so the rule is a parameter ----
+
+@pytest.fixture
+def dup_dir(tmp_path):
+    d = tmp_path / "raw_dup"
+    d.mkdir()
+    (d / "KJSL_complaints_2025_11.csv").write_text(HEADER + "".join([
+        row("D1"), row("D1"),                      # identical pair
+        row("D2"), row("D2", close="03-11-2025 10:00"),  # differing pair
+        row("D3"),
+    ]))
+    (d / "KJSL_complaints_2025_12.csv").write_text(HEADER + "".join([
+        row("D3"),                                  # identical, in a later month
+        row("D4"),
+    ]))
+    return d
+
+
+def duplicate_keys(db):
+    con = duckdb.connect(str(db))
+    return con.execute(
+        "SELECT COMP_NO FROM loaded_complaints GROUP BY COMP_NO HAVING count(*) > 1"
+    ).fetchall()
+
+
+def reject_codes(db):
+    con = duckdb.connect(str(db))
+    return con.execute(
+        "SELECT source_file, source_row, reason_code FROM rejects "
+        "WHERE reason_code LIKE 'DUPLICATE%' ORDER BY 1, 2"
+    ).fetchall()
+
+
+def test_keep_first_rule(dup_dir, tmp_path):
+    db = tmp_path / "t.duckdb"
+    load_month.load_all(db, dup_dir, duplicate_rule="keep_first")
+    assert duplicate_keys(db) == []
+    assert reject_codes(db) == [
+        ("KJSL_complaints_2025_11.csv", 3, "DUPLICATE_IDENTICAL"),
+        ("KJSL_complaints_2025_11.csv", 5, "DUPLICATE_CONFLICT"),
+        ("KJSL_complaints_2025_12.csv", 2, "DUPLICATE_IDENTICAL"),
+    ]
+    for _, read, loaded, set_aside in run_log(db):
+        assert read == loaded + set_aside
+
+
+def test_set_both_aside_rule(dup_dir, tmp_path):
+    db = tmp_path / "t.duckdb"
+    load_month.load_all(db, dup_dir, duplicate_rule="set_both_aside")
+    assert duplicate_keys(db) == []
+    codes = reject_codes(db)
+    # both rows of the differing pair are set aside, nothing is dropped
+    assert codes.count(("KJSL_complaints_2025_11.csv", 4, "DUPLICATE_CONFLICT")) == 1
+    assert codes.count(("KJSL_complaints_2025_11.csv", 5, "DUPLICATE_CONFLICT")) == 1
+    con = duckdb.connect(str(db))
+    assert con.execute(
+        "SELECT count(*) FROM loaded_complaints WHERE COMP_NO = 'D2'"
+    ).fetchone()[0] == 0
+
+
+@pytest.mark.parametrize("rule", load_month.DUPLICATE_RULES)
+def test_duplicates_do_not_depend_on_load_order_or_reload(dup_dir, tmp_path, rule):
+    fwd, rev = tmp_path / "f.duckdb", tmp_path / "r.duckdb"
+    load_month.load_all(fwd, dup_dir, duplicate_rule=rule)
+    load_month.load_all(rev, dup_dir, reverse=True, duplicate_rule=rule)
+    assert run_log(fwd) == run_log(rev)
+    assert reject_codes(fwd) == reject_codes(rev)
+    before = reject_codes(fwd)
+    load_month.load_all(fwd, dup_dir, duplicate_rule=rule)
+    assert reject_codes(fwd) == before
+    assert run_log(fwd) == run_log(rev)
+
+
+def test_later_month_does_not_change_earlier_month(dup_dir, tmp_path):
+    db = tmp_path / "t.duckdb"
+    con = duckdb.connect(str(db))
+    load_month.create_tables(con)
+    load_month.load_file(con, dup_dir / "KJSL_complaints_2025_11.csv")
+    nov_before = con.execute(
+        "SELECT rows_read, rows_loaded, rows_set_aside FROM load_run_log"
+    ).fetchall()
+    load_month.load_file(con, dup_dir / "KJSL_complaints_2025_12.csv")
+    nov_after = con.execute(
+        "SELECT rows_read, rows_loaded, rows_set_aside FROM load_run_log "
+        "WHERE file_name = 'KJSL_complaints_2025_11.csv'"
+    ).fetchall()
+    assert nov_before == nov_after
