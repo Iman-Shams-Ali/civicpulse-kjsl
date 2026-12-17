@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- CivicPulse: client data and confidential documents ---
+# Raw CSVs hold CONSUMER (name) and MOBILE: they never enter git.
+data/
+*.csv
+*.zip
+*.parquet
+*.duckdb
+*.duckdb.wal
+# Synthetic test fixtures are allowed (no real rows, no personal data).
+!tests/fixtures/**/*.csv
+# Client BRD and report formats are confidential; platform page exports are personal.
+*.pdf
+*.mhtml
