@@ -3,11 +3,12 @@
 Decision log for the KJSL engagement: every question we sent to the client, the client's
 answer in full, and the decision we take from it.
 
-- Client contact: Rekha Chouhan, Head of Customer Services. Many answers defer to
-  Sunita Joshi (Regulatory and Quality Officer); those points stay open until she replies.
+- Client contact: Head of Customer Services. Many answers defer to
+  the Regulatory and Quality Officer; those points stay open until she replies.
 - Status: 8 Dec 2026 (answers to questions 1 to 11 received by 7 Dec 2026, to follow-ups
   12 to 18 on 8 Dec 2026).
-- Question and answer texts are verbatim; greetings and signatures are left out.
+- Question and answer texts are verbatim, except that personal names are replaced by roles in
+  [brackets]; greetings and signatures are left out.
 - Update this file by PR whenever an answer arrives: add the answer verbatim, then the decision.
 - Code that depends on an open point must expose the behaviour as a named, documented
   parameter and reference the question here (for example `# open point: Q7`). Do not invent a rule.
@@ -55,7 +56,7 @@ which version should we keep? (R1, R2, R23)
 
 **Answer.**
 Each monthly file should hold the complaints registered in that month, with the status they had at
-the export date. I will check with Sunita Joshi whether any complaints appear in more than one
+the export date. I will check with [regulatory officer] whether any complaints appear in more than one
 file, and reply on which version to keep. Whichever rule you choose, a month's return to the
 regulator must not change when a later file is loaded.
 
@@ -94,7 +95,7 @@ the filing date (10th)? Is an open complaint already past its time at month end 
 denominator includes pending. Please confirm.
 
 **Answer.**
-I will check with Sunita Joshi on the as-at moment for the regulator's return and on how open
+I will check with [regulatory officer] on the as-at moment for the regulator's return and on how open
 complaints past their time are counted, and I will reply on both. Please do not treat your 72 per
 cent as agreed until then. A month's return must still not change when a later file is loaded.
 
@@ -114,7 +115,7 @@ within 6 hours of the previous one extend it? Is "same type" the exact type or a
 complaints grouped?
 
 **Answer.**
-I will check with Sunita Joshi on the six-hour window, whether "same type" means the exact type or
+I will check with [regulatory officer] on the six-hour window, whether "same type" means the exact type or
 a group, whether locality spellings may be normalised, and how Unallocated complaints are grouped,
 and I will reply on each. Please do not treat any of these as agreed until then. Until I reply,
 please keep the raw values in the data and show any grouping as a separate, documented step.
@@ -131,13 +132,12 @@ please keep the raw values in the data and show any grouping as a separate, docu
 
 **Question.**
 Incident closure (open point 2): if an incident is not resolved at its last complaint, what rule
-does Ms. Joshi prefer? Is the incident's time allowed the type's time, counted from its first
+does [regulatory officer] prefer? Is the incident's time allowed the type's time, counted from its first
 complaint?
 
 **Answer.**
-An incident should count as resolved when 90 per cent of its complaints are resolved. Ms. Joshi
-does not want one forgotten complaint to hold an incident open for weeks. I will check with Sunita
-Joshi whether the incident's time allowed is the type's time counted from its first complaint, and
+An incident should count as resolved when 90 per cent of its complaints are resolved. [regulatory officer]
+does not want one forgotten complaint to hold an incident open for weeks. I will check with [regulatory officer] whether the incident's time allowed is the type's time counted from its first complaint, and
 I will reply on that.
 
 **Decision.**
@@ -155,7 +155,7 @@ late repairs or the share that were late, by complaints or by incidents? Can you
 connections per zone, so large zones are not judged unfairly?
 
 **Answer.**
-I will check with Sunita Joshi which complaint types count as leak repair, and I will reply on
+I will check with [regulatory officer] which complaint types count as leak repair, and I will reply on
 that. Our standing requirement is that every measure is shown both by complaint and by incident,
 so please show the late-repair figures both ways and do not pick one for "most often". I will also
 confirm whether connections per zone can be used alongside the counts, and I will reply on that too.
@@ -175,7 +175,7 @@ the clock start at 10 am on the next working day? Is the time allowed in the tar
 or working days? Could you also send the public holiday list?
 
 **Answer.**
-I will check with Sunita Joshi whether a complaint registered outside working hours starts its
+I will check with [regulatory officer] whether a complaint registered outside working hours starts its
 clock at 10 am on the next working day, and whether the targets file gives hours or working days.
 I will also send the public holiday list for the period. Please do not build the working-hours
 clock on these assumptions until I reply.
@@ -193,7 +193,7 @@ Duplicates (rule 7): when two rows share a COMP_NO but differ in status, close d
 which row is the complaint? Proposal: the earliest registration time and the latest close time.
 
 **Answer.**
-I will check with Sunita Joshi whether the earliest registration time and the latest close time is
+I will check with [regulatory officer] whether the earliest registration time and the latest close time is
 the right way to settle a COMP_NO that appears twice, and I will reply on that. Until then, please
 keep both rows visible and set the conflicting one aside with a reason code, as the checking rules
 require, rather than dropping either row.
@@ -212,7 +212,7 @@ billing (rule 4), and which count as sewer overflow and no water (R19)? Who appr
 spellings to types?
 
 **Answer.**
-I will check with Sunita Joshi on the official zone list, the complaint type list, which types count
+I will check with [regulatory officer] on the official zone list, the complaint type list, which types count
 as billing and as sewer overflow or no water, and who approves the spelling-to-type mapping, and I
 will reply on each. For the zones, please note that Zone 7 was split into 7A and 7B on 1 April 2026,
 so the list you use must show both before and after that date.
@@ -234,7 +234,7 @@ Timestamps (open point 6): are all times local (IST)? Could the ISO-format rows 
 **Answer.**
 All times in the monthly files are local IST, except the September file. The server was moved that
 month and that export came out in UTC, so its times need five and a half hours added. I will check
-with Sunita Joshi whether the ISO-format rows in other months carry any different time basis, and I
+with [regulatory officer] whether the ISO-format rows in other months carry any different time basis, and I
 will reply on that.
 
 **Decision.**
@@ -252,9 +252,8 @@ regulator asks for set-aside rows (R5), may we provide them without names and ph
 
 **Answer.**
 Tanker requests are not complaints. They are requests for service and must be left out of the
-complaint return. Mr. Parmar does want a count of tanker requests by zone, shown separately. On
-providing set-aside rows to the regulator without names and phone numbers, I will check with Sunita
-Joshi against Annexure A.3 and reply on that point.
+complaint return. [control room in-charge] does want a count of tanker requests by zone, shown separately. On
+providing set-aside rows to the regulator without names and phone numbers, I will check with [regulatory officer] against Annexure A.3 and reply on that point.
 
 **Decision.**
 - Tanker requests are not complaints and are left out of the complaint return and the measures.
@@ -268,7 +267,7 @@ Joshi against Annexure A.3 and reply on that point.
 What is the export date of each monthly file?
 
 **Answer.**
-I will check with Sunita Joshi for the exact export date of each monthly file and reply on that.
+I will check with [regulatory officer] for the exact export date of each monthly file and reply on that.
 Please use the export date from each file's own header or metadata if it is recorded there, and
 tell me in your question if you cannot find it.
 
@@ -287,7 +286,7 @@ CLOSE_DT minus 3 days: what about reopened complaints, or when the proxy falls b
 "3 days" exactly 72 hours?
 
 **Answer.**
-I will check with Sunita Joshi on the reopened complaints and on the case where the proxy falls
+I will check with [regulatory officer] on the reopened complaints and on the case where the proxy falls
 before the registration date, and I will reply on both. On the three days, the system's timer is
 three days, so I will confirm with her whether that means exactly 72 hours or calendar days. Until I
 reply, please do not treat any proxy time as final, and record each case you meet in the report.
@@ -306,7 +305,7 @@ The 90% incident rule for small incidents: round up (an incident of 2 complaints
 resolved)?
 
 **Answer.**
-I will check with Sunita Joshi how she wants a fraction handled, since 90 per cent of two complaints
+I will check with [regulatory officer] how she wants a fraction handled, since 90 per cent of two complaints
 is 1.8. The rule exists so that one forgotten complaint does not hold an incident open for weeks,
 and I will reply on the rounding. Until then, please record the small incidents separately so the
 choice is easy to change.
@@ -327,7 +326,7 @@ from April?
 **Answer.**
 Zone 7 was split into 7A and 7B on 1 April 2026, so the data before April will show Zone 7 alone.
 For comparison, pre-April Zone 7 should be set against 7A and 7B combined, and the report should
-say so. On whether the regulator sees 12 or 13 zones from April, I will check with Sunita Joshi and
+say so. On whether the regulator sees 12 or 13 zones from April, I will check with [regulatory officer] and
 reply on that point.
 
 **Decision.**
@@ -344,7 +343,7 @@ Duplicates: identical rows, load one and set the other aside; differing rows, se
 decided (so past months do not change later)?
 
 **Answer.**
-I will check with Sunita Joshi on this, since she owns the duplicate rules. Any approach must leave
+I will check with [regulatory officer] on this, since she owns the duplicate rules. Any approach must leave
 each month's return unchanged when later months are loaded, so please show me how a pending decision
 on differing rows would affect a return already filed. I will reply on the identical-row case and
 the differing-row case separately.
@@ -363,7 +362,7 @@ The targets file puts CONTAMINATED WATER on the 24-hour clock, but BRD R19 names
 and no water as 24-hour. Which is correct?
 
 **Answer.**
-I will check with Sunita Joshi, since the clock for each complaint type is her decision, and I will
+I will check with [regulatory officer], since the clock for each complaint type is her decision, and I will
 reply on CONTAMINATED WATER. Until then, please treat the Business Requirements Document as the
 reference and record the conflict with the targets file in your report. Do not change the clock for
 that type until I confirm.
@@ -396,7 +395,7 @@ effect. The targets file shows only the new figure, so for complaints before tha
 ### Q19. Clock stop on the data (follow-up to Q2)
 
 **Question.** (19 Dec 2026)
-Dear Ms. Chouhan, in your data the date when a complaint was resolved is always 3 days before the date when it was closed, and for most complaints this means it was resolved before it was even registered. May we use the closing date as the date when the work was finished?
+Dear [client contact], in your data the date when a complaint was resolved is always 3 days before the date when it was closed, and for most complaints this means it was resolved before it was even registered. May we use the closing date as the date when the work was finished?
 
 **Answer.**
 No, please do not use the closing date as the finish date. CLOSED is only the system's automatic three-day timer, so the work finished on the resolved date. For complaints before April 2026, use CLOSE_DT minus three days and say so in the report. From April 2026, use RESOLVED_DT. Please list the complaints where
@@ -411,7 +410,7 @@ No, please do not use the closing date as the finish date. CLOSED is only the sy
 ### Q20. Complaints resolved before they were registered
 
 **Question.** (19 Dec 2026)
-Dear Ms. Chouhan, we will use the resolved date as you asked. But for most complaints it is earlier than the registration date, so we cannot tell how long the work took. Should these complaints be left out of the time figures and counted separately, or counted as resolved within time?
+Dear [client contact], we will use the resolved date as you asked. But for most complaints it is earlier than the registration date, so we cannot tell how long the work took. Should these complaints be left out of the time figures and counted separately, or counted as resolved within time?
 
 **Answer.**
 Do not count them as resolved within time. Leave them out of the time-to-close figures and report them separately as a count with their complaint numbers, so the Monday review can see how many there are. Where the resolved date is earlier than the registration date, it is a data error, and the row should be set aside with a reason code, not corrected. Please also finish the list you were sending me of complaints where the dates do not make sense.
@@ -426,10 +425,10 @@ Do not count them as resolved within time. Leave them out of the time-to-close f
 ### Q21. Set-aside scope and the list of complaints
 
 **Question.** (19 Dec 2026)
-Dear Ms. Chouhan, there are 22,702 complaints that were resolved before they were registered, which is about 86 out of every 100, in every month. We have the list of their numbers, but it is too long for this chat, so how should we send it to you? Also, please confirm one point: should these complaints still be counted as registered complaints in your monthly report to the regulator, and only be left out of the time figures?
+Dear [client contact], there are 22,702 complaints that were resolved before they were registered, which is about 86 out of every 100, in every month. We have the list of their numbers, but it is too long for this chat, so how should we send it to you? Also, please confirm one point: should these complaints still be counted as registered complaints in your monthly report to the regulator, and only be left out of the time figures?
 
 **Answer.**
-Please send the list as a CSV file with one row per complaint: complaint number, zone, registration date and resolved date. Attach it to your Client tab message or email it to me, and I will pass it to Ms. Joshi.
+Please send the list as a CSV file with one row per complaint: complaint number, zone, registration date and resolved date. Attach it to your Client tab message or email it to me, and I will pass it to [regulatory officer].
 
 Yes. These complaints stay in the registered count in the monthly report to the regulator. They are left out only of the time-to-close figures, and the report should show them as a separate count with their complaint numbers.
 
@@ -446,10 +445,10 @@ Because the pattern is the same in every month, please also tell us in the repor
 ### Q22. Provisional working-hours figures (follow-up to Q7)
 
 **Question.** (19 Dec 2026)
-Dear Ms. Chouhan, we understand that Ms. Joshi has not yet decided how to count working hours, but without it we cannot tell you which zones repair leaks late. May we show provisional figures, clearly marked as not agreed, counting only 10:00 to 17:30 from Monday to Saturday, without public holidays? We can change this as soon as she decides.
+Dear [client contact], we understand that [regulatory officer] has not yet decided how to count working hours, but without it we cannot tell you which zones repair leaks late. May we show provisional figures, clearly marked as not agreed, counting only 10:00 to 17:30 from Monday to Saturday, without public holidays? We can change this as soon as she decides.
 
 **Answer.**
-I will check the working-hours rule with Ms. Joshi and reply once she has answered. Please do not use the 10:00 to 17:30, Monday to Saturday schedule as the basis for any figure yet, because I have not approved it. You may work on provisional figures for your own testing, but mark them clearly as not agreed and keep them out of the Monday review and the regul
+I will check the working-hours rule with [regulatory officer] and reply once she has answered. Please do not use the 10:00 to 17:30, Monday to Saturday schedule as the basis for any figure yet, because I have not approved it. You may work on provisional figures for your own testing, but mark them clearly as not agreed and keep them out of the Monday review and the regul
 
 (The answer arrived cut off after the last word.)
 
@@ -463,10 +462,10 @@ this answer says the schedule is not approved.
 ### Q23. Working hours as stated in BRD business rule 3
 
 **Question.** (19 Dec 2026)
-Dear Ms. Chouhan, the requirements document you reviewed already lists working hours as 10 am to 5.30 pm, Monday to Saturday, among the agreed business rules. May we use that agreed rule, and mark as not agreed only the points about holidays and complaints registered outside working hours?
+Dear [client contact], the requirements document you reviewed already lists working hours as 10 am to 5.30 pm, Monday to Saturday, among the agreed business rules. May we use that agreed rule, and mark as not agreed only the points about holidays and complaints registered outside working hours?
 
 **Answer.**
-I have not yet confirmed the working-hours rule with Ms. Joshi, so please keep the 10:00 to 17:30, Monday to Saturday schedule marked as not agreed. The holiday and out-of-hours points are also still open, so you may not treat any of them as agreed. I will reply as soon as Ms. Joshi has decided, and until then the Monday review and the regulator figures should not use it.
+I have not yet confirmed the working-hours rule with [regulatory officer], so please keep the 10:00 to 17:30, Monday to Saturday schedule marked as not agreed. The holiday and out-of-hours points are also still open, so you may not treat any of them as agreed. I will reply as soon as [regulatory officer] has decided, and until then the Monday review and the regulator figures should not use it.
 
 **Decision.**
 - The whole working-hours rule, including BRD business rule 3, is treated as not agreed.
@@ -477,10 +476,10 @@ I have not yet confirmed the working-hours rule with Ms. Joshi, so please keep t
 ### Q24. Grouping of complaint types (follow-up to Q6, Q9)
 
 **Question.** (19 Dec 2026)
-Dear Ms. Chouhan, the complaint types are written in many different ways, so we plan to group them like this: "Leak" and "Leakage - Main Line" count as leakage, "No supply" and "No water supply" count as no water, "LOW PR." counts as low pressure, and "Chamber overflow" and "Sewerage overflow" count as sewer overflow. For your question about late leak repairs we would count only the leakage group. Is this correct?
+Dear [client contact], the complaint types are written in many different ways, so we plan to group them like this: "Leak" and "Leakage - Main Line" count as leakage, "No supply" and "No water supply" count as no water, "LOW PR." counts as low pressure, and "Chamber overflow" and "Sewerage overflow" count as sewer overflow. For your question about late leak repairs we would count only the leakage group. Is this correct?
 
 **Answer.**
-Not yet. I will check the grouping with Ms. Joshi before you use it. Please base each group on the official complaint type list and match the register's exact type codes to it, not on similar names. Leak repair is the target that matters for the late-repair answer, so please confirm with me which types are in the leakage group before any figure is shown. Any type you cannot match should be listed separately, not grouped by guess.
+Not yet. I will check the grouping with [regulatory officer] before you use it. Please base each group on the official complaint type list and match the register's exact type codes to it, not on similar names. Leak repair is the target that matters for the late-repair answer, so please confirm with me which types are in the leakage group before any figure is shown. Any type you cannot match should be listed separately, not grouped by guess.
 
 **Decision.**
 - The proposed grouping is not approved.
@@ -493,13 +492,13 @@ Not yet. I will check the grouping with Ms. Joshi before you use it. Please base
 ### Q25. Differing duplicates and filed returns (follow-up to Q16)
 
 **Question.** (19 Dec 2026)
-Dear Ms. Chouhan, you asked how the duplicate decision affects a filed report. There are 752 complaint numbers that appear twice, each time within the same month: 201 pairs are identical and 551 pairs differ. We now count the first one of each pair. If it is later decided to set both aside when they differ, the registered complaints over the twelve months would be 551 fewer, so reports already filed would change. May we keep counting the first one?
+Dear [client contact], you asked how the duplicate decision affects a filed report. There are 752 complaint numbers that appear twice, each time within the same month: 201 pairs are identical and 551 pairs differ. We now count the first one of each pair. If it is later decided to set both aside when they differ, the registered complaints over the twelve months would be 551 fewer, so reports already filed would change. May we keep counting the first one?
 
 **Answer.**
-No. Do not keep counting the first one for the 551 pairs that differ until Ms. Joshi has decided how to treat them. A monthly return to the regulator must not change when later months are loaded, so the rule must be settled before any month is filed.
+No. Do not keep counting the first one for the 551 pairs that differ until [regulatory officer] has decided how to treat them. A monthly return to the regulator must not change when later months are loaded, so the rule must be settled before any month is filed.
 
 **Decision.**
-- For differing pairs, neither row is counted until Ms. Joshi decides (loader setting
+- For differing pairs, neither row is counted until [regulatory officer] decides (loader setting
   `set_both_aside`). This replaces the interim reading of Q8.
 - No month is treated as ready to file while the rule is open.
 
@@ -508,10 +507,10 @@ No. Do not keep counting the first one for the 551 pairs that differ until Ms. J
 ### Q26. Official type list and the leakage lines
 
 **Question.** (19 Dec 2026)
-Dear Ms. Chouhan, we do not have the official complaint type list, only the six types in your targets file. Could you send the official list with its codes? Until then we plan to count only complaints written exactly as "Leakage" as leakage, and to list "Leak", "Leakage." and "Leakage - Main Line" separately. Is that correct for the leakage group?
+Dear [client contact], we do not have the official complaint type list, only the six types in your targets file. Could you send the official list with its codes? Until then we plan to count only complaints written exactly as "Leakage" as leakage, and to list "Leak", "Leakage." and "Leakage - Main Line" separately. Is that correct for the leakage group?
 
 **Answer.**
-I will ask Ms. Joshi for the official complaint type list with its codes and send it to you when I have it. Do not use the targets file's six types as the full list, because it does not cover every type in the register.
+I will ask [regulatory officer] for the official complaint type list with its codes and send it to you when I have it. Do not use the targets file's six types as the full list, because it does not cover every type in the register.
 
 Your interim plan is not correct. Counting only the exact text "Leakage" would leave out complaints that are clearly leak repairs, so the late-repair answer would be wrong. Please keep "Leak", "Leakage." and "Leakage - Main Line" as separate lines in the report until the official list is confirmed, and do not add them to the leakage figure yet.
 
@@ -526,19 +525,19 @@ Your interim plan is not correct. Counting only the exact text "Leakage" would l
 ### Q27. Corrected count of complaints resolved before registration
 
 **Question.** (19 Dec 2026)
-Dear Ms. Chouhan, the number of complaints resolved before they were registered is now 22,286, not the 22,702 I told you before, because we no longer count either row when two rows with the same number differ. The list matches the new number.
+Dear [client contact], the number of complaints resolved before they were registered is now 22,286, not the 22,702 I told you before, because we no longer count either row when two rows with the same number differ. The list matches the new number.
 
 **Answer.**
-Thank you for the correction. I cannot accept the new figure as settled, because the rule behind it has not been agreed. Dropping both rows whenever two rows with the same number differ is the same decision as setting aside the 551 differing pairs, which Ms. Joshi has still to decide. Please keep the 22,702 count and the 22,286 count as separate lines in the report, each labelled with its rule, until she decides.
+Thank you for the correction. I cannot accept the new figure as settled, because the rule behind it has not been agreed. Dropping both rows whenever two rows with the same number differ is the same decision as setting aside the 551 differing pairs, which [regulatory officer] has still to decide. Please keep the 22,702 count and the 22,286 count as separate lines in the report, each labelled with its rule, until she decides.
 
-On the resolved-before-registered complaints themselves, I will ask Ms. Joshi how these should be treated and reply once she has answered. Please do not use either figure in anything that goes to the regulator.
+On the resolved-before-registered complaints themselves, I will ask [regulatory officer] how these should be treated and reply once she has answered. Please do not use either figure in anything that goes to the regulator.
 
 **Decision.**
 - The report shows both counts, each labelled with its rule: 22,702 (first row of a differing pair
   counted) and 22,286 (neither row counted).
 - Neither figure goes into anything for the regulator.
 - The treatment of complaints resolved before registration, answered in Q20 and Q21, is to be put to
-  Ms. Joshi; we treat it as provisional again.
+  [regulatory officer]; we treat it as provisional again.
 
 **Open.** The duplicate rule (Q16, Q25); the treatment of resolved-before-registered complaints.
 Q25 ruled out counting the first row and this answer does not accept counting neither as settled.

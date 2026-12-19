@@ -15,7 +15,7 @@ Per Q20 these are a data error: never counted as within time, left out of time f
 corrected, and reported separately as a count with complaint numbers. So time figures rest on about
 14% of resolved complaints, and every one of them must say so.
 
-They stay in Registered (Q21). Their treatment is provisional again until Ms. Joshi answers (Q27):
+They stay in Registered (Q21). Their treatment is provisional again until [regulatory officer] answers (Q27):
 the report shows 22,702 (first row of a differing pair counted) and 22,286 (neither counted) as
 separate lines, and neither goes to the regulator. The findings report says that the
 resolved dates in the register appear to be wrong for them.
