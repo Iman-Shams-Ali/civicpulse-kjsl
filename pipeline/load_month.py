@@ -20,19 +20,19 @@ RAW_DIR = ROOT / "data" / "raw"
 DB_FILE = ROOT / "data" / "processed" / "civicpulse.duckdb"
 MONTHLY_GLOB = "KJSL_complaints_????_??.csv"
 
-# OPEN CLIENT POINT (Q8, Q16): how to settle a COMP_NO that appears twice.
+# OPEN CLIENT POINT (Q8, Q16, Q25): how to settle a COMP_NO that appears twice.
 # The client has not decided yet, so the rule is a named parameter.
-#   "keep_first"     interim rule from Q8: of the rows sharing a COMP_NO, the one
-#                    from the earliest file/row is loaded; every other row is set
-#                    aside (DUPLICATE_IDENTICAL if its values equal the first row,
-#                    DUPLICATE_CONFLICT if they differ). No row is dropped.
-#   "set_both_aside" proposal in Q16 (not agreed): identical rows, load one; if the
-#                    rows differ, set ALL of them aside until the client decides.
+#   "set_both_aside" default (Q25): identical rows, load one; if the rows differ,
+#                    set ALL of them aside until the client decides.
+#   "keep_first"     the row from the earliest file/row is loaded; every other row
+#                    is set aside (DUPLICATE_IDENTICAL if it equals that row,
+#                    DUPLICATE_CONFLICT if it differs). Ruled out for now by Q25.
+# Nothing is dropped under either rule.
 # "First" is decided by (source_file, source_row_number), never by load order, so
 # loading in a different order, or loading later months, cannot change an earlier
 # month's result.
 DUPLICATE_RULES = ("keep_first", "set_both_aside")
-DUPLICATE_RULE = "keep_first"
+DUPLICATE_RULE = "set_both_aside"
 DUPLICATE_CODES = ("DUPLICATE_IDENTICAL", "DUPLICATE_CONFLICT")
 
 EXCLUDED_COLUMNS = {"CONSUMER", "MOBILE"}
@@ -374,7 +374,7 @@ def main():
                         help="load files from the latest month to the earliest")
     parser.add_argument("--duplicate-rule", choices=DUPLICATE_RULES,
                         default=DUPLICATE_RULE,
-                        help="open client point Q8/Q16, see DUPLICATE_RULES")
+                        help="open client point Q16/Q25, see DUPLICATE_RULES")
     args = parser.parse_args()
     load_all(args.db, args.raw_dir, args.reverse, args.duplicate_rule)
 
