@@ -80,7 +80,9 @@ Not agreed (Q3), so each is a setting:
 ## 5. Complaint types (not approved, Q24)
 
 The client has not sent the official type list. The only list we hold is the targets file, with six
-types. Until the client confirms, only exact codes are matched (letter case ignored, which is our
+types, and it is not the full list (Q26). "Leak", "LEAKAGE." and "Leakage - Main Line" are shown as
+separate lines next to leakage, not added to it, and the leakage figure is labelled incomplete.
+Until the client confirms, only exact codes are matched (letter case ignored, which is our
 assumption) and everything else is listed separately. No leak-repair figure is shown until the
 leakage group is confirmed.
 

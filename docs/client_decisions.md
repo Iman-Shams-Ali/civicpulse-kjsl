@@ -41,6 +41,7 @@ answer in full, and the decision we take from it.
 | 23 | Working hours in BRD rule 3 | Open | Not agreed either; no working-hours figure in the review or the return. |
 | 24 | Type grouping | Open | Exact codes from the official list only; others listed separately. |
 | 25 | Differing duplicates | Partly agreed | Count neither row until decided; do not file a month meanwhile. |
+| 26 | Type list and leakage lines | Open | Leak variants shown as separate lines; leakage figure labelled incomplete. |
 
 ## 2. Questions and answers in full
 
@@ -502,6 +503,24 @@ No. Do not keep counting the first one for the 551 pairs that differ until Ms. J
 - No month is treated as ready to file while the rule is open.
 
 **Open.** The final rule for differing rows; the identical-row case (Q16).
+
+### Q26. Official type list and the leakage lines
+
+**Question.** (19 Dec 2026)
+Dear Ms. Chouhan, we do not have the official complaint type list, only the six types in your targets file. Could you send the official list with its codes? Until then we plan to count only complaints written exactly as "Leakage" as leakage, and to list "Leak", "Leakage." and "Leakage - Main Line" separately. Is that correct for the leakage group?
+
+**Answer.**
+I will ask Ms. Joshi for the official complaint type list with its codes and send it to you when I have it. Do not use the targets file's six types as the full list, because it does not cover every type in the register.
+
+Your interim plan is not correct. Counting only the exact text "Leakage" would leave out complaints that are clearly leak repairs, so the late-repair answer would be wrong. Please keep "Leak", "Leakage." and "Leakage - Main Line" as separate lines in the report until the official list is confirmed, and do not add them to the leakage figure yet.
+
+**Decision.**
+- "Leak", "Leakage." and "Leakage - Main Line" are shown as separate lines and not added to the
+  leakage figure.
+- Any leakage figure is labelled incomplete until the official list is confirmed.
+- The six types of the targets file are not treated as the full list.
+
+**Open.** The official complaint type list with codes.
 
 ## 3. BRD open points: where they stand
 
