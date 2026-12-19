@@ -5,26 +5,18 @@
 
 ## 1. Two points that block time-based figures
 
-### A. The agreed clock stop does not work on the data
+### A. Most complaints have no usable time to resolve
 
-Agreed in Q2: the clock stops at RESOLVED, because CLOSED is a three-day system timer.
-In the twelve files:
+The clock stops at RESOLVED (Q2, confirmed in Q19): RESOLVED_DT from April 2026, CLOSE_DT minus
+3 days before. For 22,702 of the 26,477 accepted complaints that have a stop time (85.7%, similar in
+every month) this is earlier than registration.
 
-- From April 2026, CLOSE_DT minus RESOLVED_DT is 72 hours (to within a minute) in all 19,117 rows
-  that have both.
-- In about 86% of closed complaints, CLOSE_DT is less than 72 hours after registration. From April
-  this puts RESOLVED_DT **before** the complaint was registered. The November to March proxy
-  (CLOSE_DT minus 3 days) does the same.
-- The median time from registration to CLOSE_DT is about 15 hours.
+Per Q20 these are a data error: never counted as within time, left out of time figures, not
+corrected, and reported separately as a count with complaint numbers. So time figures rest on about
+14% of resolved complaints, and every one of them must say so.
 
-(Counts are over source rows, before duplicates and exclusions.)
-
-So under the agreed rule most complaints would take less than zero hours. CLOSE_DT looks like the
-time the work was finished, but that is our reading, not a fact we can check.
-
-**Question for KJSL:** which timestamp records the end of the work? May we stop the clock at
-CLOSE_DT? Until you answer, any time figure we show is labelled "provisional, clock stopped at
-CLOSE_DT".
+**Still open (Q20):** does "set aside" also remove them from Registered and the regulator's return?
+Until answered they stay in the counts and are flagged, and are left out of time figures only.
 
 ### B. Leak repair runs on working hours, which we were asked not to build yet
 
@@ -46,7 +38,7 @@ no holidays until the list arrives?
 | Zone | Spellings of one zone are merged; blank is "Unallocated". Zone 7 until 31 March 2026, then 7A and 7B; comparisons use "Zone 7 (7A+7B)" (Q15) |
 | Type | Raw spellings are mapped to six types (section 5). The raw value is kept |
 | Clock start | REG_DT in IST. September 2026 is corrected by +5h30 (Q10). A reopened complaint keeps its first time |
-| Clock stop | See point A |
+| Clock stop | RESOLVED_DT; before April 2026, CLOSE_DT minus 3 days, flagged as proxy (Q2, Q19) |
 | Time allowed | By type and by registration date. Leak repair: 48 h before 1 April 2026, 24 h from then (Q18). Others from the targets file |
 
 ## 3. Measures

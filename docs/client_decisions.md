@@ -34,6 +34,8 @@ answer in full, and the decision we take from it.
 | 16 | Duplicate handling proposal | Open | Show the client how a pending decision on differing rows would affect a filed return. |
 | 17 | CONTAMINATED WATER clock | Open | BRD is the reference; record the conflict with the targets file. |
 | 18 | Targets changed in the year (BRD open point 3) | Agreed | Leak repair: 48 h before 1 Apr 2026, 24 h from then. Time allowed by registration date. |
+| 19 | Clock stop on the data | Agreed | Q2 stands: closing date is not used as the finish date. |
+| 20 | Resolved before registered | Partly agreed | Data error: out of time figures, never "within time", counted with numbers. Scope of set-aside open. |
 
 ## 2. Questions and answers in full
 
@@ -383,6 +385,37 @@ effect. The targets file shows only the new figure, so for complaints before tha
 - Time allowed is looked up by the complaint's registration date.
 
 **Open.** Which raw types count as leak repair is still Q6.
+
+### Q19. Clock stop on the data (follow-up to Q2)
+
+**Question.** (19 Dec 2026)
+Dear Ms. Chouhan, in your data the date when a complaint was resolved is always 3 days before the date when it was closed, and for most complaints this means it was resolved before it was even registered. May we use the closing date as the date when the work was finished?
+
+**Answer.**
+No, please do not use the closing date as the finish date. CLOSED is only the system's automatic three-day timer, so the work finished on the resolved date. For complaints before April 2026, use CLOSE_DT minus three days and say so in the report. From April 2026, use RESOLVED_DT. Please list the complaints where
+
+(The answer arrived cut off after the last word.)
+
+**Decision.**
+- Q2 stands: the closing date is not used as the finish date.
+
+**Open.** The end of the last sentence.
+
+### Q20. Complaints resolved before they were registered
+
+**Question.** (19 Dec 2026)
+Dear Ms. Chouhan, we will use the resolved date as you asked. But for most complaints it is earlier than the registration date, so we cannot tell how long the work took. Should these complaints be left out of the time figures and counted separately, or counted as resolved within time?
+
+**Answer.**
+Do not count them as resolved within time. Leave them out of the time-to-close figures and report them separately as a count with their complaint numbers, so the Monday review can see how many there are. Where the resolved date is earlier than the registration date, it is a data error, and the row should be set aside with a reason code, not corrected. Please also finish the list you were sending me of complaints where the dates do not make sense.
+
+**Decision.**
+- Never counted as resolved within time; left out of time-to-close figures.
+- Reported separately: a count with complaint numbers, visible to the Monday review.
+- The dates are not corrected.
+
+**Open.** Whether "set aside" removes the row from the registered count and the regulator's return, or
+only from the time figures. It affects 22,702 of 29,399 accepted complaints.
 
 ## 3. BRD open points: where they stand
 
