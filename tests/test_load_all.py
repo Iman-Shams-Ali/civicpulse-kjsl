@@ -181,3 +181,21 @@ def test_later_month_does_not_change_earlier_month(dup_dir, tmp_path):
         "WHERE file_name = 'KJSL_complaints_2025_11.csv'"
     ).fetchall()
     assert nov_before == nov_after
+
+
+@pytest.mark.parametrize("rule, expected", [
+    # the repeat of the first row is identical, only the differing row conflicts
+    ("keep_first", [(3, "DUPLICATE_IDENTICAL"), (4, "DUPLICATE_CONFLICT")]),
+    # nothing is kept, so every row of the group is a conflict
+    ("set_both_aside", [(2, "DUPLICATE_CONFLICT"), (3, "DUPLICATE_CONFLICT"),
+                        (4, "DUPLICATE_CONFLICT")]),
+])
+def test_group_with_matching_and_differing_rows(tmp_path, rule, expected):
+    d = tmp_path / "raw_mixed"
+    d.mkdir()
+    (d / "KJSL_complaints_2025_11.csv").write_text(HEADER + "".join([
+        row("M1"), row("M1"), row("M1", close="03-11-2025 10:00"),
+    ]))
+    db = tmp_path / "t.duckdb"
+    load_month.load_all(db, d, duplicate_rule=rule)
+    assert [(r, code) for _, r, code in reject_codes(db)] == expected

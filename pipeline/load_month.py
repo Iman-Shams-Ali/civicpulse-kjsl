@@ -254,10 +254,13 @@ def settle_duplicates(con, duplicate_rule):
         WINDOW w AS (PARTITION BY COMP_NO ORDER BY source_file, source_row_number)
     """)
 
+    # keep: rows that are loaded. identical: set-aside rows coded as identical.
     if duplicate_rule == "keep_first":
         keep = "rn = 1"
-    else:  # set_both_aside
+        identical = "sig = first_sig"  # compared row by row with the kept row
+    else:  # set_both_aside: one differing row makes the whole group a conflict
         keep = "rn = 1 AND n_variants = 1"
+        identical = "n_variants = 1"
 
     cols = ", ".join(c for c in COMPLAINT_COLUMNS)
     con.execute(f"INSERT INTO loaded_complaints SELECT {cols} FROM ranked WHERE {keep}")
@@ -265,9 +268,9 @@ def settle_duplicates(con, duplicate_rule):
     con.execute(f"""
         INSERT INTO rejects
         SELECT source_file, source_row_number, ?,
-            CASE WHEN sig = first_sig AND n_variants = 1
+            CASE WHEN {identical}
                  THEN 'DUPLICATE_IDENTICAL' ELSE 'DUPLICATE_CONFLICT' END,
-            CASE WHEN sig = first_sig AND n_variants = 1
+            CASE WHEN {identical}
                  THEN 'Same COMP_NO and identical values as the row kept'
                  ELSE 'Same COMP_NO but different values (rule: ' || ? || ')' END,
             ZONE, COMP_TYPE,
