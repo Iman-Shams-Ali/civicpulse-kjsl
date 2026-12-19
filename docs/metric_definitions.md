@@ -8,7 +8,7 @@
 ### A. Most complaints have no usable time to resolve
 
 The clock stops at RESOLVED (Q2, confirmed in Q19): RESOLVED_DT from April 2026, CLOSE_DT minus
-3 days before. For 22,702 of the 26,477 accepted complaints that have a stop time (85.7%, similar in
+3 days before. For 22,286 of the 25,981 accepted complaints that have a stop time (85.8%, similar in
 every month) this is earlier than registration.
 
 Per Q20 these are a data error: never counted as within time, left out of time figures, not
