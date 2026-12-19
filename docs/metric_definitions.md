@@ -24,8 +24,8 @@ LEAKAGE, LOW PRESSURE and METER FAULT are on the working-hours clock. Q7 asks us
 until three points are confirmed. Without it we cannot say which zones repair leaks late.
 
 **Answer so far (Q22):** not approved. We may compute working-hours figures for our own testing,
-marked as not agreed. They do not appear in the Monday review or the regulator's return. BRD
-business rule 3 already states these hours, which we still have to raise.
+marked as not agreed. They do not appear in the Monday review or the regulator's figures. This
+also holds for the hours in BRD business rule 3 (Q23).
 
 ## 2. What counts
 

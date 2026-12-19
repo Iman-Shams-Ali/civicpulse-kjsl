@@ -38,6 +38,7 @@ answer in full, and the decision we take from it.
 | 20 | Resolved before registered | Agreed | Data error: out of time figures, never "within time", counted with numbers. |
 | 21 | Set-aside scope | Agreed | Stay in the registered count and the return; left out of time figures only. |
 | 22 | Provisional working-hours figures | Open | Own testing only; not in the Monday review or the return. |
+| 23 | Working hours in BRD rule 3 | Open | Not agreed either; no working-hours figure in the review or the return. |
 
 ## 2. Questions and answers in full
 
@@ -454,6 +455,20 @@ I will check the working-hours rule with Ms. Joshi and reply once she has answer
 
 **Open.** The working-hours rule (Q7). BRD business rule 3 states 10:00 to 17:30, Monday to Saturday;
 this answer says the schedule is not approved.
+
+### Q23. Working hours as stated in BRD business rule 3
+
+**Question.** (19 Dec 2026)
+Dear Ms. Chouhan, the requirements document you reviewed already lists working hours as 10 am to 5.30 pm, Monday to Saturday, among the agreed business rules. May we use that agreed rule, and mark as not agreed only the points about holidays and complaints registered outside working hours?
+
+**Answer.**
+I have not yet confirmed the working-hours rule with Ms. Joshi, so please keep the 10:00 to 17:30, Monday to Saturday schedule marked as not agreed. The holiday and out-of-hours points are also still open, so you may not treat any of them as agreed. I will reply as soon as Ms. Joshi has decided, and until then the Monday review and the regulator figures should not use it.
+
+**Decision.**
+- The whole working-hours rule, including BRD business rule 3, is treated as not agreed.
+- No working-hours figure in the Monday review or the regulator's figures until the client replies.
+
+**Open.** The working-hours rule (Q7).
 
 ## 3. BRD open points: where they stand
 
