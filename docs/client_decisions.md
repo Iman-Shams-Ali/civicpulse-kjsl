@@ -35,7 +35,8 @@ answer in full, and the decision we take from it.
 | 17 | CONTAMINATED WATER clock | Open | BRD is the reference; record the conflict with the targets file. |
 | 18 | Targets changed in the year (BRD open point 3) | Agreed | Leak repair: 48 h before 1 Apr 2026, 24 h from then. Time allowed by registration date. |
 | 19 | Clock stop on the data | Agreed | Q2 stands: closing date is not used as the finish date. |
-| 20 | Resolved before registered | Partly agreed | Data error: out of time figures, never "within time", counted with numbers. Scope of set-aside open. |
+| 20 | Resolved before registered | Agreed | Data error: out of time figures, never "within time", counted with numbers. |
+| 21 | Set-aside scope | Agreed | Stay in the registered count and the return; left out of time figures only. |
 
 ## 2. Questions and answers in full
 
@@ -414,8 +415,27 @@ Do not count them as resolved within time. Leave them out of the time-to-close f
 - Reported separately: a count with complaint numbers, visible to the Monday review.
 - The dates are not corrected.
 
-**Open.** Whether "set aside" removes the row from the registered count and the regulator's return, or
-only from the time figures. It affects 22,702 of 29,399 accepted complaints.
+**Open.** Scope of "set aside": answered in Q21.
+
+### Q21. Set-aside scope and the list of complaints
+
+**Question.** (19 Dec 2026)
+Dear Ms. Chouhan, there are 22,702 complaints that were resolved before they were registered, which is about 86 out of every 100, in every month. We have the list of their numbers, but it is too long for this chat, so how should we send it to you? Also, please confirm one point: should these complaints still be counted as registered complaints in your monthly report to the regulator, and only be left out of the time figures?
+
+**Answer.**
+Please send the list as a CSV file with one row per complaint: complaint number, zone, registration date and resolved date. Attach it to your Client tab message or email it to me, and I will pass it to Ms. Joshi.
+
+Yes. These complaints stay in the registered count in the monthly report to the regulator. They are left out only of the time-to-close figures, and the report should show them as a separate count with their complaint numbers.
+
+Because the pattern is the same in every month, please also tell us in the report that the resolved dates in the register appear to be wrong for these complaints.
+
+**Decision.**
+- These complaints stay in the registered count, including the regulator's return.
+- They are left out only of time-to-close figures; the report shows their count and complaint numbers.
+- The report states that the resolved dates in the register appear to be wrong for them.
+- Action: send the CSV (complaint number, zone, registration date, resolved date). Not sent yet.
+
+**Open.** Nothing on this question.
 
 ## 3. BRD open points: where they stand
 

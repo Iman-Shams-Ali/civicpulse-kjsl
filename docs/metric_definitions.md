@@ -15,8 +15,8 @@ Per Q20 these are a data error: never counted as within time, left out of time f
 corrected, and reported separately as a count with complaint numbers. So time figures rest on about
 14% of resolved complaints, and every one of them must say so.
 
-**Still open (Q20):** does "set aside" also remove them from Registered and the regulator's return?
-Until answered they stay in the counts and are flagged, and are left out of time figures only.
+They stay in Registered and in the regulator's return (Q21). The findings report says that the
+resolved dates in the register appear to be wrong for them.
 
 ### B. Leak repair runs on working hours, which we were asked not to build yet
 
