@@ -39,6 +39,8 @@ answer in full, and the decision we take from it.
 | 21 | Set-aside scope | Agreed | Stay in the registered count and the return; left out of time figures only. |
 | 22 | Provisional working-hours figures | Open | Own testing only; not in the Monday review or the return. |
 | 23 | Working hours in BRD rule 3 | Open | Not agreed either; no working-hours figure in the review or the return. |
+| 24 | Type grouping | Open | Exact codes from the official list only; others listed separately. |
+| 25 | Differing duplicates | Partly agreed | Count neither row until decided; do not file a month meanwhile. |
 
 ## 2. Questions and answers in full
 
@@ -469,6 +471,37 @@ I have not yet confirmed the working-hours rule with Ms. Joshi, so please keep t
 - No working-hours figure in the Monday review or the regulator's figures until the client replies.
 
 **Open.** The working-hours rule (Q7).
+
+### Q24. Grouping of complaint types (follow-up to Q6, Q9)
+
+**Question.** (19 Dec 2026)
+Dear Ms. Chouhan, the complaint types are written in many different ways, so we plan to group them like this: "Leak" and "Leakage - Main Line" count as leakage, "No supply" and "No water supply" count as no water, "LOW PR." counts as low pressure, and "Chamber overflow" and "Sewerage overflow" count as sewer overflow. For your question about late leak repairs we would count only the leakage group. Is this correct?
+
+**Answer.**
+Not yet. I will check the grouping with Ms. Joshi before you use it. Please base each group on the official complaint type list and match the register's exact type codes to it, not on similar names. Leak repair is the target that matters for the late-repair answer, so please confirm with me which types are in the leakage group before any figure is shown. Any type you cannot match should be listed separately, not grouped by guess.
+
+**Decision.**
+- The proposed grouping is not approved.
+- Types are matched to the official complaint type list by exact code; unmatched types are listed
+  separately.
+- No leak-repair figure is shown until the client confirms the leakage group.
+
+**Open.** The official complaint type list (also Q9); the members of the leakage group.
+
+### Q25. Differing duplicates and filed returns (follow-up to Q16)
+
+**Question.** (19 Dec 2026)
+Dear Ms. Chouhan, you asked how the duplicate decision affects a filed report. There are 752 complaint numbers that appear twice, each time within the same month: 201 pairs are identical and 551 pairs differ. We now count the first one of each pair. If it is later decided to set both aside when they differ, the registered complaints over the twelve months would be 551 fewer, so reports already filed would change. May we keep counting the first one?
+
+**Answer.**
+No. Do not keep counting the first one for the 551 pairs that differ until Ms. Joshi has decided how to treat them. A monthly return to the regulator must not change when later months are loaded, so the rule must be settled before any month is filed.
+
+**Decision.**
+- For differing pairs, neither row is counted until Ms. Joshi decides (loader setting
+  `set_both_aside`). This replaces the interim reading of Q8.
+- No month is treated as ready to file while the rule is open.
+
+**Open.** The final rule for differing rows; the identical-row case (Q16).
 
 ## 3. BRD open points: where they stand
 

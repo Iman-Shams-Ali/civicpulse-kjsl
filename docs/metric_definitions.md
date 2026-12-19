@@ -31,11 +31,11 @@ also holds for the hours in BRD business rule 3 (Q23).
 
 | Item | Definition |
 |---|---|
-| Complaint | A row that passed the checks, after the duplicate rule (Q8, Q16: not settled) |
+| Complaint | A row that passed the checks. Identical duplicates count once; differing duplicates are both set aside until decided (Q25) |
 | Left out | TEST rows, billing, tanker requests. Tanker requests are counted separately by zone (Q11) |
 | Month | The month of registration |
 | Zone | Spellings of one zone are merged; blank is "Unallocated". Zone 7 until 31 March 2026, then 7A and 7B; comparisons use "Zone 7 (7A+7B)" (Q15) |
-| Type | Raw spellings are mapped to six types (section 5). The raw value is kept |
+| Type | Only exact codes of the official list; others are listed separately (Q24, section 5). The raw value is kept |
 | Clock start | REG_DT in IST. September 2026 is corrected by +5h30 (Q10). A reopened complaint keeps its first time |
 | Clock stop | RESOLVED_DT; before April 2026, CLOSE_DT minus 3 days, flagged as proxy (Q2, Q19) |
 | Time allowed | By type and by registration date. Leak repair: 48 h before 1 April 2026, 24 h from then (Q18). Others from the targets file |
@@ -77,16 +77,20 @@ Not agreed (Q3), so each is a setting:
 | Fraction | 90% is rounded up (2 complaints need both). Affected incidents are flagged | Q14 |
 | Time allowed | The type's time, from the first complaint | Q5 |
 
-## 5. Type mapping (needs approval, Q9)
+## 5. Complaint types (not approved, Q24)
 
-| Type | Raw values | Clock |
+The client has not sent the official type list. The only list we hold is the targets file, with six
+types. Until the client confirms, only exact codes are matched (letter case ignored, which is our
+assumption) and everything else is listed separately. No leak-repair figure is shown until the
+leakage group is confirmed.
+
+| Type | Matched codes | Clock |
 |---|---|---|
-| LEAKAGE | LEAKAGE, Leakage, LEAKAGE., Leak, Leakage - Main Line | working hours |
-| NO WATER | NO WATER, No Water, NO WATER SUPPLY, No supply | 24x7 |
-| LOW PRESSURE | LOW PRESSURE, Low Pressure, LOW PR. | working hours |
-| SEWER OVERFLOW | SEWER OVERFLOW, Sewer Overflow, SEWERAGE OVERFLOW, Chamber overflow | 24x7 |
+| LEAKAGE | LEAKAGE, Leakage | working hours |
+| NO WATER | NO WATER, No Water | 24x7 |
+| LOW PRESSURE | LOW PRESSURE, Low Pressure | working hours |
+| SEWER OVERFLOW | SEWER OVERFLOW, Sewer Overflow | 24x7 |
 | CONTAMINATED WATER | CONTAMINATED WATER | 24x7 in the targets file, but see Q17 |
 | METER FAULT | METER FAULT | working hours |
+| Listed separately | LEAKAGE., Leak, Leakage - Main Line, No supply, NO WATER SUPPLY, LOW PR., SEWERAGE OVERFLOW, Chamber overflow | none |
 | Left out | BILLING, TANKER REQUEST, TEST | |
-
-Leak repair is taken to mean the LEAKAGE type above (Q6, not confirmed).
