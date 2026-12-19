@@ -42,6 +42,7 @@ answer in full, and the decision we take from it.
 | 24 | Type grouping | Open | Exact codes from the official list only; others listed separately. |
 | 25 | Differing duplicates | Partly agreed | Count neither row until decided; do not file a month meanwhile. |
 | 26 | Type list and leakage lines | Open | Leak variants shown as separate lines; leakage figure labelled incomplete. |
+| 27 | Two duplicate rules, two counts | Open | Show both counts with their rules; neither goes to the regulator. |
 
 ## 2. Questions and answers in full
 
@@ -521,6 +522,26 @@ Your interim plan is not correct. Counting only the exact text "Leakage" would l
 - The six types of the targets file are not treated as the full list.
 
 **Open.** The official complaint type list with codes.
+
+### Q27. Corrected count of complaints resolved before registration
+
+**Question.** (19 Dec 2026)
+Dear Ms. Chouhan, the number of complaints resolved before they were registered is now 22,286, not the 22,702 I told you before, because we no longer count either row when two rows with the same number differ. The list matches the new number.
+
+**Answer.**
+Thank you for the correction. I cannot accept the new figure as settled, because the rule behind it has not been agreed. Dropping both rows whenever two rows with the same number differ is the same decision as setting aside the 551 differing pairs, which Ms. Joshi has still to decide. Please keep the 22,702 count and the 22,286 count as separate lines in the report, each labelled with its rule, until she decides.
+
+On the resolved-before-registered complaints themselves, I will ask Ms. Joshi how these should be treated and reply once she has answered. Please do not use either figure in anything that goes to the regulator.
+
+**Decision.**
+- The report shows both counts, each labelled with its rule: 22,702 (first row of a differing pair
+  counted) and 22,286 (neither row counted).
+- Neither figure goes into anything for the regulator.
+- The treatment of complaints resolved before registration, answered in Q20 and Q21, is to be put to
+  Ms. Joshi; we treat it as provisional again.
+
+**Open.** The duplicate rule (Q16, Q25); the treatment of resolved-before-registered complaints.
+Q25 ruled out counting the first row and this answer does not accept counting neither as settled.
 
 ## 3. BRD open points: where they stand
 

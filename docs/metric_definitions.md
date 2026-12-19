@@ -15,7 +15,9 @@ Per Q20 these are a data error: never counted as within time, left out of time f
 corrected, and reported separately as a count with complaint numbers. So time figures rest on about
 14% of resolved complaints, and every one of them must say so.
 
-They stay in Registered and in the regulator's return (Q21). The findings report says that the
+They stay in Registered (Q21). Their treatment is provisional again until Ms. Joshi answers (Q27):
+the report shows 22,702 (first row of a differing pair counted) and 22,286 (neither counted) as
+separate lines, and neither goes to the regulator. The findings report says that the
 resolved dates in the register appear to be wrong for them.
 
 ### B. Leak repair runs on working hours, which we were asked not to build yet
@@ -31,7 +33,7 @@ also holds for the hours in BRD business rule 3 (Q23).
 
 | Item | Definition |
 |---|---|
-| Complaint | A row that passed the checks. Identical duplicates count once; differing duplicates are both set aside until decided (Q25) |
+| Complaint | A row that passed the checks. Identical duplicates count once; differing duplicates are both set aside by default, not agreed (Q25, Q27) |
 | Left out | TEST rows, billing, tanker requests. Tanker requests are counted separately by zone (Q11) |
 | Month | The month of registration |
 | Zone | Spellings of one zone are merged; blank is "Unallocated". Zone 7 until 31 March 2026, then 7A and 7B; comparisons use "Zone 7 (7A+7B)" (Q15) |
