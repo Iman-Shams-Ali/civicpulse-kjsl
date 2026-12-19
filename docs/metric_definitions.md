@@ -23,10 +23,9 @@ resolved dates in the register appear to be wrong for them.
 LEAKAGE, LOW PRESSURE and METER FAULT are on the working-hours clock. Q7 asks us not to build it
 until three points are confirmed. Without it we cannot say which zones repair leaks late.
 
-**Question for KJSL:** can you confirm the three points in Q7? If not yet, may we show a
-provisional figure with these assumptions, clearly labelled: working hours 10:00 to 17:30, Monday
-to Saturday; a complaint registered outside them starts at the next opening; the targets are hours;
-no holidays until the list arrives?
+**Answer so far (Q22):** not approved. We may compute working-hours figures for our own testing,
+marked as not agreed. They do not appear in the Monday review or the regulator's return. BRD
+business rule 3 already states these hours, which we still have to raise.
 
 ## 2. What counts
 

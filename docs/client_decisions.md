@@ -37,6 +37,7 @@ answer in full, and the decision we take from it.
 | 19 | Clock stop on the data | Agreed | Q2 stands: closing date is not used as the finish date. |
 | 20 | Resolved before registered | Agreed | Data error: out of time figures, never "within time", counted with numbers. |
 | 21 | Set-aside scope | Agreed | Stay in the registered count and the return; left out of time figures only. |
+| 22 | Provisional working-hours figures | Open | Own testing only; not in the Monday review or the return. |
 
 ## 2. Questions and answers in full
 
@@ -436,6 +437,23 @@ Because the pattern is the same in every month, please also tell us in the repor
 - Action: send the CSV (complaint number, zone, registration date, resolved date). Not sent yet.
 
 **Open.** Nothing on this question.
+
+### Q22. Provisional working-hours figures (follow-up to Q7)
+
+**Question.** (19 Dec 2026)
+Dear Ms. Chouhan, we understand that Ms. Joshi has not yet decided how to count working hours, but without it we cannot tell you which zones repair leaks late. May we show provisional figures, clearly marked as not agreed, counting only 10:00 to 17:30 from Monday to Saturday, without public holidays? We can change this as soon as she decides.
+
+**Answer.**
+I will check the working-hours rule with Ms. Joshi and reply once she has answered. Please do not use the 10:00 to 17:30, Monday to Saturday schedule as the basis for any figure yet, because I have not approved it. You may work on provisional figures for your own testing, but mark them clearly as not agreed and keep them out of the Monday review and the regul
+
+(The answer arrived cut off after the last word.)
+
+**Decision.**
+- Working-hours figures may be computed for our own testing only, marked as not agreed.
+- They are kept out of the Monday review and, as the cut-off sentence indicates, the regulator's return.
+
+**Open.** The working-hours rule (Q7). BRD business rule 3 states 10:00 to 17:30, Monday to Saturday;
+this answer says the schedule is not approved.
 
 ## 3. BRD open points: where they stand
 
